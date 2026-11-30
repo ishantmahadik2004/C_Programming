@@ -1,0 +1,54 @@
+/*Accept N numbers from user and display all elements which are even and divisible by 5
+
+    Input:  N:          6
+            Elements:   85  66  3   80  93  88
+    Output: 80
+*/
+
+#include<stdio.h>
+#include<stdlib.h>
+
+void Display(int arr[], int iLength)
+{
+    int iCnt = 0;
+
+    for(iCnt = 0; iCnt < iLength; iCnt++)
+    {
+        if(((arr[iCnt] % 5) == 0) && ((arr[iCnt] % 2) == 0))
+        {
+            printf("%d\t",arr[iCnt]);
+        }    
+    }
+}
+
+int main()
+{
+    int iSize = 0, iCnt = 0;
+    int *ptr = NULL;
+
+    printf("Enter number of elements: ");
+    scanf("%d",&iSize);
+
+    ptr = (int *)malloc(iSize * sizeof(int));
+
+    if(NULL == ptr)
+    {
+        printf("Error: Unable to allocate memory");
+
+        return -1;
+    }
+
+    printf("Enter %d elements \n",iSize);
+
+    for(iCnt = 0; iCnt < iSize; iCnt++)
+    {
+        printf("Enter element %d: ",(iCnt + 1));
+        scanf("%d",&ptr[iCnt]);
+    }
+
+    Display(ptr, iSize);
+
+    free(ptr);
+
+    return 0;
+}

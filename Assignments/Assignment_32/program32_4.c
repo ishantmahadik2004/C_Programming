@@ -1,6 +1,6 @@
 /*Write a recursive program which display below pattern
 
-    Input:  A   B   C   D   E   F
+    Output:  A   B   C   D   E   F
 */ 
 
 #include<stdio.h>

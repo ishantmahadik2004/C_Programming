@@ -8,9 +8,16 @@
 
 int Max(int iNo)
 {
-    static int iDigit = 0, iMax = 0;
+    int iDigit = 0;
+    static int iMax = 0;            //Initialized with smallest possible single digit integer
 
-    if(iNo > 0)
+    //Updater
+    if(iNo < 0)
+    {
+        iNo = -iNo;
+    }
+
+    if(iNo != 0)
     {
         iDigit = iNo % 10;
         if(iDigit > iMax)
